@@ -1,0 +1,96 @@
+# Python-related ignores
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# Virtual environments
+.env
+.env.*
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# JetBrains IDEs
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# Mypy/Pyre
+.mypy_cache/
+.dmypy.json
+.pyre/
+
+# Sphinx
+docs/_build/
+
+# Misc
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.pickle
+coverage/
+
+# Local secrets and env files
+.env.local
+.env.*
+
+# Ignore built distributions
+dist/
+build/
+
+# Ignore wheel files
+*.whl
+
+# Ignore pip cache
+pip-wheel-metadata/
+
+# Ignore any local packaging folders
+.eggs/
+*.egg
+
+# End of file
