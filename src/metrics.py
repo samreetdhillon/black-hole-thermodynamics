@@ -1,3 +1,8 @@
+'''
+Metrics calculations for black hole properties: horizons, entropy, temperature.
+Includes Kerr-Newman and AdS-Schwarzschild cases.
+All quantities are expressed in natural units: G = c = ħ = k_B = 1
+'''
 import numpy as np
 
 def calculate_horizons(M, a, Q):
@@ -14,7 +19,7 @@ def bekenstein_hawking_entropy(M, a, Q):
     """Calculates Entropy S = A / 4 (in G=c=hbar=1 units)."""
     r_plus, _ = calculate_horizons(M, a, Q)
     if r_plus is None:
-        return 0
+        return np.nan  # No horizon, no entropy
     # Area of a Kerr-Newman black hole: A = 4 * pi * (r_plus^2 + a^2)
     area = 4 * np.pi * (r_plus**2 + a**2)
     return area / 4
@@ -22,8 +27,8 @@ def bekenstein_hawking_entropy(M, a, Q):
 def hawking_temperature(M, a, Q):
     """Calculates Temperature T = kappa / 2pi."""
     r_plus, r_minus = calculate_horizons(M, a, Q)
-    if r_plus is None or r_plus == r_minus:
-        return 0  # Extremal black holes have T = 0
+    if r_plus is None or np.isclose(r_plus, r_minus):
+        return np.nan  # Extremal black holes have T = 0
     
     # Surface gravity kappa for Kerr-Newman
     numerator = r_plus - r_minus
